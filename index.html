@@ -4,462 +4,424 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>NOIR Barber & Head Spa | Valašské Klobouky</title>
+  <title>Head&amp;Blade Barber &amp; Headspa</title>
   <meta name="description"
-        content="Prémiový Barber & Head Spa ve Valašských Kloboukách. Střihy, úprava vousů a relaxační Head Spa procedury.">
+        content="Head&amp;Blade Barber &amp; Headspa – precizní pánské střihy, úprava vousů a relaxační Headspa rituály. Objednávky na +420 604 490 287.">
+  <meta name="theme-color" content="#dbd3cd">
+  <link rel="icon" type="image/png" href="/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --black: #0d0d0d;
-      --dark: #151515;
-      --gold: #c9a96e;
-      --gold-light: #e4c994;
-      --cream: #f5f0e7;
-      --gray: #aaa;
-      --white: #fff;
+      --logo-bg: #dbd3cd;   /* přesná barva pozadí loga */
+      --sand: #e6e0db;
+      --paper: #f3efeb;
+      --card: #faf8f6;
+      --ink: #1a1a1a;
+      --muted: #5f5953;
+      --line: #c9c0b8;
+      --accent: #8a7460;
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Inter", Arial, Helvetica, sans-serif;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--black);
-      color: var(--cream);
-      line-height: 1.6;
+      font-family: var(--sans);
+      font-weight: 300;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* NAVIGACE */
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; }
+
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    /* ---------- NAVIGACE ---------- */
 
     header {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
+      inset: 0 0 auto 0;
       z-index: 1000;
-      background: rgba(13, 13, 13, 0.92);
+      background: rgba(219, 211, 205, .92);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(201,169,110,.2);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(26, 26, 26, .12);
     }
 
     .nav {
-      max-width: 1200px;
+      max-width: 1150px;
       margin: auto;
-      height: 75px;
-      padding: 0 25px;
-
+      height: 64px;
+      padding: 0 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 20px;
     }
 
-    .logo {
-      color: var(--gold);
-      font-size: 24px;
-      font-weight: bold;
+    .brand {
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
       letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
     }
 
-    .logo span {
-      display: block;
-      color: white;
-      font-size: 10px;
-      letter-spacing: 5px;
-      text-align: center;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 30px;
-    }
+    nav ul { list-style: none; display: flex; gap: 32px; }
 
     nav a {
-      color: white;
       text-decoration: none;
-      font-size: 14px;
-      transition: .3s;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition: color .3s;
     }
 
-    nav a:hover {
-      color: var(--gold);
-    }
+    nav a:hover { color: var(--accent); }
 
-    .nav-button {
-      background: var(--gold);
-      color: #111;
-      padding: 11px 20px;
+    .nav-call {
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--paper);
+      background: var(--ink);
+      padding: 10px 18px;
       border-radius: 30px;
-      font-weight: bold;
+      transition: background .3s;
     }
 
-    /* HERO */
+    .nav-call:hover { background: #3a3633; }
+
+    /* ---------- ÚVOD ---------- */
 
     .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--logo-bg);
       text-align: center;
-
-      padding: 120px 20px 70px;
-
-      background:
-        linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.8)),
-        radial-gradient(circle at center, #3a3023, #090909 65%);
+      padding: 64px 22px 80px;
     }
 
-    .hero-content {
-      max-width: 850px;
+    .hero-content { max-width: 760px; margin: auto; }
+
+    .hero-logo img {
+      width: min(620px, 100%);
+      height: auto;
+      margin: 0 auto;
     }
 
-    .hero small {
-      color: var(--gold-light);
-      letter-spacing: 5px;
+    .hero-logo .wordmark { display: none; }
+    .hero-logo.no-logo img { display: none; }
+    .hero-logo.no-logo .wordmark {
+      display: block;
+      padding: 120px 0 40px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(50px, 12vw, 100px);
+      letter-spacing: 3px;
+      line-height: 1;
       text-transform: uppercase;
     }
-
-    .hero h1 {
-      font-size: clamp(45px, 8vw, 90px);
-      line-height: 1;
-      margin: 25px 0;
-      letter-spacing: 3px;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
+    .hero-logo.no-logo .wordmark small {
+      display: block;
+      margin-top: 18px;
+      font-family: var(--sans);
+      font-size: 14px;
+      letter-spacing: 6px;
     }
 
     .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: #ccc;
-      font-size: 18px;
+      max-width: 480px;
+      margin: -20px auto 0;
+      color: var(--muted);
+      font-size: 17px;
     }
 
     .buttons {
-      margin-top: 40px;
+      margin-top: 34px;
       display: flex;
       justify-content: center;
-      gap: 15px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .button {
       display: inline-block;
-      padding: 15px 28px;
+      padding: 14px 30px;
       border-radius: 30px;
       text-decoration: none;
-      font-weight: bold;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
       transition: .3s;
     }
 
-    .button-primary {
-      background: var(--gold);
-      color: #111;
-    }
+    .button-primary { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
+    .button-primary:hover { background: #3a3633; transform: translateY(-2px); }
 
-    .button-primary:hover {
-      background: var(--gold-light);
-      transform: translateY(-2px);
-    }
+    .button-outline { border: 1px solid var(--ink); color: var(--ink); }
+    .button-outline:hover { background: var(--ink); color: var(--paper); }
 
-    .button-outline {
-      border: 1px solid var(--gold);
-      color: var(--gold);
-    }
+    /* ---------- SEKCE ---------- */
 
-    .button-outline:hover {
-      background: var(--gold);
-      color: #111;
-    }
+    section { padding: 110px 22px; }
 
-    /* SECTIONS */
+    .container { max-width: 1050px; margin: auto; }
 
-    section {
-      padding: 100px 20px;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-
-    .section-title small {
-      color: var(--gold);
-      letter-spacing: 4px;
+    .eyebrow {
+      display: block;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 5px;
       text-transform: uppercase;
     }
 
-    .section-title h2 {
-      font-size: 42px;
-      margin-top: 10px;
+    h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(38px, 6vw, 56px);
+      line-height: 1.1;
+      margin: 14px 0 26px;
     }
 
-    .section-title p {
-      color: var(--gray);
-      max-width: 650px;
-      margin: 15px auto 0;
-    }
+    h2 span { font-style: italic; color: var(--accent); }
 
-    /* SLUŽBY */
+    /* Barber / Headspa */
 
-    #sluzby {
-      background: #111;
-    }
-
-    .service-grid {
+    .intro {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 70px;
+      align-items: center;
     }
 
-    .service-box {
-      background: #181818;
-      border: 1px solid #292929;
-      padding: 35px;
-      border-radius: 15px;
-      transition: .3s;
-    }
-
-    .service-box:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-    }
-
-    .service-icon {
-      font-size: 35px;
-      margin-bottom: 15px;
-    }
-
-    .service-box h3 {
-      font-size: 25px;
-      color: var(--gold);
-      margin-bottom: 15px;
-    }
-
-    .service-box p {
-      color: #aaa;
-    }
-
-    .price-list {
-      margin-top: 25px;
-    }
-
-    .price {
+    .intro-mark {
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--logo-bg);
       display: flex;
-      justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid #333;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(80px, 12vw, 130px);
+      font-style: italic;
+      font-weight: 400;
     }
 
-    .price:last-child {
-      border-bottom: none;
+    .intro-text p {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 18px;
     }
 
-    .price span:last-child {
-      color: var(--gold-light);
-      font-weight: bold;
-    }
+    .intro-text .button { margin-top: 14px; }
 
-    /* O NÁS */
+    #barber { background: var(--paper); }
 
-    .about {
+    #headspa { background: var(--sand); }
+
+    #headspa .intro { grid-template-columns: 1.3fr 1fr; }
+    #headspa .intro-mark { background: var(--paper); }
+
+    /* Ceník */
+
+    #cenik { background: var(--paper); }
+
+    .section-head { text-align: center; margin-bottom: 56px; }
+
+    .section-head h2 { margin-bottom: 0; }
+
+    .price-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
+      gap: 26px;
     }
 
-    .about-image {
-      min-height: 450px;
-      border-radius: 15px;
-      background:
-        linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.6)),
-        radial-gradient(circle at 50% 30%, #5b4a32, #17120d 65%);
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 40px 36px;
+      transition: border-color .3s;
+    }
+
+    .price-card:hover { border-color: var(--ink); }
+
+    .price-card h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 32px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .price-list { list-style: none; }
+
+    .price-list li {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-size: 70px;
+      align-items: baseline;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid #e3ddd7;
+      font-size: 16px;
     }
 
-    .about-text h2 {
-      font-size: 42px;
-      margin-bottom: 20px;
+    .price-list li:last-child { border-bottom: none; }
+
+    .price-list .dots {
+      flex: 1;
+      min-width: 20px;
+      border-bottom: 1px dotted #b3a9a0;
+      transform: translateY(-4px);
     }
 
-    .about-text h2 span {
-      color: var(--gold);
+    .price-list .amount {
+      white-space: nowrap;
+      font-weight: 500;
     }
 
-    .about-text p {
-      color: #aaa;
-      margin-bottom: 20px;
-    }
+    /* Kontakt */
 
-    /* HEAD SPA */
-
-    .headspa {
-      background:
-        linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.9)),
-        radial-gradient(circle at center, #42352b, #0b0b0b 70%);
-    }
-
-    .headspa-content {
-      max-width: 800px;
-      text-align: center;
-      margin: auto;
-    }
-
-    .headspa-content h2 {
-      font-size: 50px;
-      margin: 20px 0;
-    }
-
-    .headspa-content h2 span {
-      color: var(--gold);
-    }
-
-    .headspa-content p {
-      color: #bbb;
-      font-size: 18px;
-    }
-
-    /* GALERIE */
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .gallery-item {
-      height: 260px;
-      border-radius: 12px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at center, #4a3b2a, #17120d);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-size: 45px;
-      transition: .3s;
-    }
-
-    .gallery-item:hover {
-      transform: scale(1.02);
-    }
-
-    /* KONTAKT */
-
-    #kontakt {
-      background: #111;
-    }
+    #kontakt { background: var(--logo-bg); text-align: center; }
 
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 25px;
+      gap: 26px;
+      max-width: 820px;
+      margin: 0 auto;
     }
 
     .contact-box {
-      background: #181818;
-      padding: 35px;
-      border-radius: 15px;
-      border: 1px solid #292929;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 38px 30px;
     }
 
     .contact-box h3 {
-      color: var(--gold);
-      margin-bottom: 15px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
     }
 
-    .contact-box p {
-      color: #bbb;
-      margin: 8px 0;
-    }
-
-    .contact-box a {
-      color: white;
+    .phone {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: clamp(28px, 6vw, 34px);
+      font-weight: 500;
       text-decoration: none;
+      white-space: nowrap;
+      transition: color .3s;
     }
 
-    .contact-box a:hover {
-      color: var(--gold);
+    .phone:hover { color: var(--accent); }
+
+    .hours {
+      font-family: var(--serif);
+      font-size: clamp(26px, 5.5vw, 32px);
+      font-weight: 500;
     }
 
-    /* FOOTER */
+    .hours span {
+      display: block;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .contact-box .button { margin-top: 22px; }
+
+    /* Patička */
 
     footer {
       text-align: center;
-      padding: 30px 20px;
-      background: #090909;
-      color: #777;
-      border-top: 1px solid #222;
+      padding: 32px 22px;
+      background: var(--ink);
+      color: #b8b0a9;
+      font-size: 13px;
+      letter-spacing: 1px;
     }
 
-    footer span {
-      color: var(--gold);
+    footer span { color: var(--logo-bg); }
+
+    /* ---------- MOBIL ---------- */
+
+    @media (max-width: 860px) {
+      nav ul { display: none; }
+
+      .intro,
+      #headspa .intro,
+      .price-grid,
+      .contact-grid { grid-template-columns: 1fr; }
+
+      .intro { gap: 40px; }
+
+      .intro-mark { aspect-ratio: 16 / 9; font-size: 90px; }
+
+      #headspa .intro-mark { order: -1; }
     }
 
-    /* MOBIL */
+    @media (max-width: 520px) {
+      section { padding: 76px 18px; }
 
-    @media (max-width: 800px) {
+      .hero { padding: 64px 0 64px; }
+      .hero p, .hero .buttons { padding: 0 18px; }
+      .hero p { margin-top: -12px; }
 
-      nav ul {
-        display: none;
-      }
+      .nav { padding: 0 16px; }
 
-      .nav-button {
-        display: none;
-      }
+      .brand { font-size: 19px; letter-spacing: 2px; }
 
-      .service-grid,
-      .about,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
+      .nav-call { padding: 9px 14px; }
 
-      .gallery {
-        grid-template-columns: 1fr 1fr;
-      }
+      .hero p, .intro-text p { font-size: 16px; }
 
-      .about-image {
-        min-height: 300px;
-      }
+      .price-card { padding: 30px 22px; }
 
-      .hero h1 {
-        font-size: 50px;
-      }
+      .price-card h3 { font-size: 28px; }
+
+      .price-list li { font-size: 15px; gap: 10px; }
+
+      .price-list .dots { display: none; }
+      .price-list .name { flex: 1; }
+
+      .contact-box { padding: 32px 22px; }
+
+      .buttons .button { width: 100%; max-width: 300px; }
     }
 
-    @media (max-width: 500px) {
-
-      section {
-        padding: 70px 15px;
-      }
-
-      .gallery {
-        grid-template-columns: 1fr;
-      }
-
-      .section-title h2 {
-        font-size: 34px;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
@@ -471,371 +433,195 @@
 <header>
   <div class="nav">
 
-    <div class="logo">
-      NOIR
-      <span>BARBER & HEAD SPA</span>
-    </div>
+    <a class="brand" href="#uvod" aria-label="Head&amp;Blade – na začátek stránky">Head&amp;Blade</a>
 
-    <nav>
+    <nav aria-label="Hlavní navigace">
       <ul>
-        <li><a href="#domu">Domů</a></li>
-        <li><a href="#sluzby">Služby</a></li>
-        <li><a href="#headspa">Head Spa</a></li>
-        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#barber">Barber</a></li>
+        <li><a href="#headspa">Headspa</a></li>
+        <li><a href="#cenik">Ceník</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
     </nav>
 
-    <a class="nav-button" href="#kontakt">Rezervovat</a>
+    <a class="nav-call" href="tel:+420604490287">Zavolat</a>
 
   </div>
 </header>
 
 
-<!-- HERO -->
+<main>
 
-<section class="hero" id="domu">
+<!-- 1. ÚVOD / LOGO -->
 
+<section class="hero" id="uvod">
   <div class="hero-content">
 
-    <small>Valašské Klobouky</small>
-
-    <h1>
-      BARBER<br>
-      <span>& HEAD SPA</span>
+    <h1 class="hero-logo">
+      <img src="/logo.png" width="2000" height="2000" alt="Head&amp;Blade Barber &amp; Headspa" fetchpriority="high"
+           onerror="this.parentNode.classList.add('no-logo')">
+      <span class="wordmark">Head&amp;Blade<small>Barber &amp; Headspa</small></span>
     </h1>
 
     <p>
-      Prémiová péče o váš vzhled i dokonalý odpočinek.
-      Moderní barber služby v kombinaci s relaxačním Head Spa.
+      Precizní péče o vlasy a vousy a chvíle klidu,
+      kterou si zasloužíte.
     </p>
 
     <div class="buttons">
-      <a href="#sluzby" class="button button-primary">
-        Prohlédnout služby
-      </a>
-
-      <a href="#kontakt" class="button button-outline">
-        Objednat se
-      </a>
+      <a href="#cenik" class="button button-primary">Ceník služeb</a>
+      <a href="tel:+420604490287" class="button button-outline">Objednat se</a>
     </div>
 
   </div>
-
 </section>
 
 
-<!-- SLUŽBY -->
+<!-- 2. BARBER -->
 
-<section id="sluzby">
+<section id="barber">
+  <div class="container intro">
 
-  <div class="container">
+    <div class="intro-mark" aria-hidden="true">B</div>
 
-    <div class="section-title">
-      <small>Naše služby</small>
-      <h2>Barber & Head Spa</h2>
+    <div class="intro-text">
+      <span class="eyebrow">Barber</span>
+      <h2>Co je <span>barber?</span></h2>
       <p>
-        Dopřejte si profesionální péči a chvíli jen pro sebe.
+        Barber je specialista na pánské vlasy, vousy a celkovou úpravu vzhledu.
+        Nabízí precizní střihy, úpravu vousů a péči o vzhled s důrazem na detail,
+        čistotu a individuální přístup.
       </p>
+      <a href="#cenik" class="button button-outline">Ceník Barber</a>
     </div>
 
-    <div class="service-grid">
+  </div>
+</section>
 
-      <!-- BARBER -->
 
-      <div class="service-box">
+<!-- 3. HEADSPA -->
 
-        <div class="service-icon">✂️</div>
+<section id="headspa">
+  <div class="container intro">
 
+    <div class="intro-text">
+      <span class="eyebrow">Headspa</span>
+      <h2>Co je <span>headspa?</span></h2>
+      <p>
+        Headspa je relaxační rituál zaměřený na pokožku hlavy, vlasy a celkové uvolnění.
+        Spojuje péči o pokožku hlavy s příjemnou relaxací a masáží.
+      </p>
+      <p>
+        Cílem je dopřát klientovi nejen péči o vlasy a pokožku hlavy,
+        ale také chvíli klidu a odpočinku.
+      </p>
+      <a href="#cenik" class="button button-outline">Ceník Headspa</a>
+    </div>
+
+    <div class="intro-mark" aria-hidden="true">H</div>
+
+  </div>
+</section>
+
+
+<!-- 4. CENÍK -->
+
+<section id="cenik">
+  <div class="container">
+
+    <div class="section-head">
+      <span class="eyebrow">Ceník</span>
+      <h2>Naše <span>služby</span></h2>
+    </div>
+
+    <div class="price-grid">
+
+      <article class="price-card">
         <h3>Barber</h3>
+        <ul class="price-list">
+          <li>
+            <span class="name">Klasické stříhání</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="amount">380&nbsp;Kč</span>
+          </li>
+          <li>
+            <span class="name">Klasické stříhání a&nbsp;úprava vousů</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="amount">520&nbsp;Kč</span>
+          </li>
+          <li>
+            <span class="name">Úprava vousů</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="amount">320&nbsp;Kč</span>
+          </li>
+        </ul>
+      </article>
 
-        <p>
-          Precizní střihy, úprava vousů a kompletní péče
-          o váš styl.
-        </p>
-
-        <div class="price-list">
-
-          <div class="price">
-            <span>Pánský střih</span>
-            <span>450 Kč</span>
-          </div>
-
-          <div class="price">
-            <span>Střih + vousy</span>
-            <span>650 Kč</span>
-          </div>
-
-          <div class="price">
-            <span>Úprava vousů</span>
-            <span>300 Kč</span>
-          </div>
-
-          <div class="price">
-            <span>Komplet Barber</span>
-            <span>750 Kč</span>
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- HEAD SPA -->
-
-      <div class="service-box">
-
-        <div class="service-icon">🧖</div>
-
-        <h3>Head Spa</h3>
-
-        <p>
-          Hluboká relaxace, péče o pokožku hlavy a chvíle
-          naprostého klidu.
-        </p>
-
-        <div class="price-list">
-
-          <div class="price">
-            <span>Head Spa Relax</span>
-            <span>890 Kč</span>
-          </div>
-
-          <div class="price">
-            <span>Head Spa Premium</span>
-            <span>1 190 Kč</span>
-          </div>
-
-          <div class="price">
-            <span>Head Spa Deluxe</span>
-            <span>1 490 Kč</span>
-          </div>
-
-        </div>
-
-      </div>
+      <article class="price-card">
+        <h3>Headspa</h3>
+        <ul class="price-list">
+          <li>
+            <span class="name">Headspa Rituál 90&nbsp;minut</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="amount">1&nbsp;150&nbsp;Kč</span>
+          </li>
+          <li>
+            <span class="name">Headspa Rituál 60&nbsp;minut</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="amount">900&nbsp;Kč</span>
+          </li>
+          <li>
+            <span class="name">Headspa Herbs 90&nbsp;minut</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="amount">1&nbsp;300&nbsp;Kč</span>
+          </li>
+        </ul>
+      </article>
 
     </div>
 
   </div>
-
 </section>
 
 
-<!-- O NÁS -->
-
-<section>
-
-  <div class="container">
-
-    <div class="about">
-
-      <div class="about-image">
-        ✦
-      </div>
-
-      <div class="about-text">
-
-        <h2>
-          Váš styl.<br>
-          <span>Váš klid.</span>
-        </h2>
-
-        <p>
-          V NOIR spojujeme tradiční barber řemeslo
-          s moderním přístupem k relaxaci.
-        </p>
-
-        <p>
-          Chceme, abyste od nás odcházeli nejen
-          perfektně upravení, ale také odpočatí.
-        </p>
-
-        <a href="#kontakt" class="button button-primary">
-          Navštívit NOIR
-        </a>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- HEAD SPA -->
-
-<section class="headspa" id="headspa">
-
-  <div class="headspa-content">
-
-    <small style="color:#c9a96e;letter-spacing:4px;">
-      RELAX • RESTART • RECHARGE
-    </small>
-
-    <h2>
-      Objevte kouzlo<br>
-      <span>Head Spa</span>
-    </h2>
-
-    <p>
-      Zpomalte. Zavřete oči. Nechte starosti na chvíli zmizet.
-      Head Spa kombinuje péči o pokožku hlavy,
-      masáž a hlubokou relaxaci.
-    </p>
-
-    <div class="buttons">
-
-      <a href="#kontakt" class="button button-primary">
-        Rezervovat Head Spa
-      </a>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- GALERIE -->
-
-<section id="galerie">
-
-  <div class="container">
-
-    <div class="section-title">
-
-      <small>Naše práce</small>
-
-      <h2>Galerie</h2>
-
-      <p>
-        Ukázky prostředí a naší práce.
-      </p>
-
-    </div>
-
-    <div class="gallery">
-
-      <div class="gallery-item">✂</div>
-      <div class="gallery-item">✦</div>
-      <div class="gallery-item">◉</div>
-      <div class="gallery-item">✂</div>
-      <div class="gallery-item">✦</div>
-      <div class="gallery-item">◉</div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- KONTAKT -->
+<!-- 5. KONTAKT A OTEVÍRACÍ DOBA -->
 
 <section id="kontakt">
-
   <div class="container">
 
-    <div class="section-title">
-
-      <small>Kontakt</small>
-
-      <h2>Objednejte se</h2>
-
-      <p>
-        Přijďte si pro nový look nebo chvíli dokonalého
-        odpočinku.
-      </p>
-
+    <div class="section-head">
+      <span class="eyebrow">Kontakt</span>
+      <h2>Objednejte <span>se</span></h2>
     </div>
-
 
     <div class="contact-grid">
 
       <div class="contact-box">
-
-        <h3>📍 Kde nás najdete</h3>
-
-        <p>
-          Valašské Klobouky
-        </p>
-
-        <p>
-          <strong>Adresa bude doplněna</strong>
-        </p>
-
-      </div>
-
-
-      <div class="contact-box">
-
-        <h3>📞 Objednávky</h3>
-
-        <p>
-          Telefon:
-          <a href="tel:+420777000000">
-            +420 777 000 000
-          </a>
-        </p>
-
-        <p>
-          E-mail:
-          <a href="mailto:info@noirbarber.cz">
-            info@noirbarber.cz
-          </a>
-        </p>
-
-      </div>
-
-
-      <div class="contact-box">
-
-        <h3>🕐 Otevírací doba</h3>
-
-        <p>Pondělí – Pátek: 9:00 – 18:00</p>
-        <p>Sobota: 9:00 – 14:00</p>
-        <p>Neděle: Zavřeno</p>
-
-      </div>
-
-
-      <div class="contact-box">
-
-        <h3>📅 Rezervace</h3>
-
-        <p>
-          Pro rezervaci termínu nám zavolejte
-          nebo napište.
-        </p>
-
+        <h3>Telefon</h3>
+        <a class="phone" href="tel:+420604490287">+420&nbsp;604&nbsp;490&nbsp;287</a>
         <br>
+        <a class="button button-primary" href="tel:+420604490287">Zavolat a objednat</a>
+      </div>
 
-        <a
-          href="tel:+420777000000"
-          class="button button-primary">
-          Zavolat a objednat
-        </a>
-
+      <div class="contact-box">
+        <h3>Otevírací doba</h3>
+        <p class="hours">
+          <span>Pondělí – Pátek</span>
+          8:30 – 18:00
+        </p>
       </div>
 
     </div>
 
   </div>
-
 </section>
 
+</main>
 
-<!-- FOOTER -->
 
 <footer>
-
-  © 2026 <span>NOIR Barber & Head Spa</span>
-  · Valašské Klobouky
-
+  © 2026 <span>Head&amp;Blade</span> Barber &amp; Headspa
 </footer>
-
 
 </body>
 </html>
