@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NOIR Barber & Head Spa | Valašské Klobouky</title>
+  <meta name="description"
+        content="Prémiový Barber & Head Spa ve Valašských Kloboukách. Střihy, úprava vousů a relaxační Head Spa procedury.">
+
+  <style>
+    :root {
+      --black: #0d0d0d;
+      --dark: #151515;
+      --gold: #c9a96e;
+      --gold-light: #e4c994;
+      --cream: #f5f0e7;
+      --gray: #aaa;
+      --white: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      line-height: 1.6;
+    }
+
+    /* NAVIGACE */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(13, 13, 13, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,169,110,.2);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      height: 75px;
+      padding: 0 25px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .logo span {
+      display: block;
+      color: white;
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .nav-button {
+      background: var(--gold);
+      color: #111;
+      padding: 11px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+
+      padding: 120px 20px 70px;
+
+      background:
+        linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.8)),
+        radial-gradient(circle at center, #3a3023, #090909 65%);
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .hero small {
+      color: var(--gold-light);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 8vw, 90px);
+      line-height: 1;
+      margin: 25px 0;
+      letter-spacing: 3px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #ccc;
+      font-size: 18px;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    .button-primary {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .button-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .button-outline:hover {
+      background: var(--gold);
+      color: #111;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 100px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title small {
+      color: var(--gold);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      margin-top: 10px;
+    }
+
+    .section-title p {
+      color: var(--gray);
+      max-width: 650px;
+      margin: 15px auto 0;
+    }
+
+    /* SLUŽBY */
+
+    #sluzby {
+      background: #111;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .service-box {
+      background: #181818;
+      border: 1px solid #292929;
+      padding: 35px;
+      border-radius: 15px;
+      transition: .3s;
+    }
+
+    .service-box:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .service-icon {
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .service-box h3 {
+      font-size: 25px;
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .service-box p {
+      color: #aaa;
+    }
+
+    .price-list {
+      margin-top: 25px;
+    }
+
+    .price {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #333;
+    }
+
+    .price:last-child {
+      border-bottom: none;
+    }
+
+    .price span:last-child {
+      color: var(--gold-light);
+      font-weight: bold;
+    }
+
+    /* O NÁS */
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 450px;
+      border-radius: 15px;
+      background:
+        linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.6)),
+        radial-gradient(circle at 50% 30%, #5b4a32, #17120d 65%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 70px;
+    }
+
+    .about-text h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .about-text h2 span {
+      color: var(--gold);
+    }
+
+    .about-text p {
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    /* HEAD SPA */
+
+    .headspa {
+      background:
+        linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.9)),
+        radial-gradient(circle at center, #42352b, #0b0b0b 70%);
+    }
+
+    .headspa-content {
+      max-width: 800px;
+      text-align: center;
+      margin: auto;
+    }
+
+    .headspa-content h2 {
+      font-size: 50px;
+      margin: 20px 0;
+    }
+
+    .headspa-content h2 span {
+      color: var(--gold);
+    }
+
+    .headspa-content p {
+      color: #bbb;
+      font-size: 18px;
+    }
+
+    /* GALERIE */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .gallery-item {
+      height: 260px;
+      border-radius: 12px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at center, #4a3b2a, #17120d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 45px;
+      transition: .3s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    /* KONTAKT */
+
+    #kontakt {
+      background: #111;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .contact-box {
+      background: #181818;
+      padding: 35px;
+      border-radius: 15px;
+      border: 1px solid #292929;
+    }
+
+    .contact-box h3 {
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: #bbb;
+      margin: 8px 0;
+    }
+
+    .contact-box a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .contact-box a:hover {
+      color: var(--gold);
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      background: #090909;
+      color: #777;
+      border-top: 1px solid #222;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* MOBIL */
+
+    @media (max-width: 800px) {
+
+      nav ul {
+        display: none;
+      }
+
+      .nav-button {
+        display: none;
+      }
+
+      .service-grid,
+      .about,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about-image {
+        min-height: 300px;
+      }
+
+      .hero h1 {
+        font-size: 50px;
+      }
+    }
+
+    @media (max-width: 500px) {
+
+      section {
+        padding: 70px 15px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVIGACE -->
+
+<header>
+  <div class="nav">
+
+    <div class="logo">
+      NOIR
+      <span>BARBER & HEAD SPA</span>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#domu">Domů</a></li>
+        <li><a href="#sluzby">Služby</a></li>
+        <li><a href="#headspa">Head Spa</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <a class="nav-button" href="#kontakt">Rezervovat</a>
+
+  </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="domu">
+
+  <div class="hero-content">
+
+    <small>Valašské Klobouky</small>
+
+    <h1>
+      BARBER<br>
+      <span>& HEAD SPA</span>
+    </h1>
+
+    <p>
+      Prémiová péče o váš vzhled i dokonalý odpočinek.
+      Moderní barber služby v kombinaci s relaxačním Head Spa.
+    </p>
+
+    <div class="buttons">
+      <a href="#sluzby" class="button button-primary">
+        Prohlédnout služby
+      </a>
+
+      <a href="#kontakt" class="button button-outline">
+        Objednat se
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SLUŽBY -->
+
+<section id="sluzby">
+
+  <div class="container">
+
+    <div class="section-title">
+      <small>Naše služby</small>
+      <h2>Barber & Head Spa</h2>
+      <p>
+        Dopřejte si profesionální péči a chvíli jen pro sebe.
+      </p>
+    </div>
+
+    <div class="service-grid">
+
+      <!-- BARBER -->
+
+      <div class="service-box">
+
+        <div class="service-icon">✂️</div>
+
+        <h3>Barber</h3>
+
+        <p>
+          Precizní střihy, úprava vousů a kompletní péče
+          o váš styl.
+        </p>
+
+        <div class="price-list">
+
+          <div class="price">
+            <span>Pánský střih</span>
+            <span>450 Kč</span>
+          </div>
+
+          <div class="price">
+            <span>Střih + vousy</span>
+            <span>650 Kč</span>
+          </div>
+
+          <div class="price">
+            <span>Úprava vousů</span>
+            <span>300 Kč</span>
+          </div>
+
+          <div class="price">
+            <span>Komplet Barber</span>
+            <span>750 Kč</span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- HEAD SPA -->
+
+      <div class="service-box">
+
+        <div class="service-icon">🧖</div>
+
+        <h3>Head Spa</h3>
+
+        <p>
+          Hluboká relaxace, péče o pokožku hlavy a chvíle
+          naprostého klidu.
+        </p>
+
+        <div class="price-list">
+
+          <div class="price">
+            <span>Head Spa Relax</span>
+            <span>890 Kč</span>
+          </div>
+
+          <div class="price">
+            <span>Head Spa Premium</span>
+            <span>1 190 Kč</span>
+          </div>
+
+          <div class="price">
+            <span>Head Spa Deluxe</span>
+            <span>1 490 Kč</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- O NÁS -->
+
+<section>
+
+  <div class="container">
+
+    <div class="about">
+
+      <div class="about-image">
+        ✦
+      </div>
+
+      <div class="about-text">
+
+        <h2>
+          Váš styl.<br>
+          <span>Váš klid.</span>
+        </h2>
+
+        <p>
+          V NOIR spojujeme tradiční barber řemeslo
+          s moderním přístupem k relaxaci.
+        </p>
+
+        <p>
+          Chceme, abyste od nás odcházeli nejen
+          perfektně upravení, ale také odpočatí.
+        </p>
+
+        <a href="#kontakt" class="button button-primary">
+          Navštívit NOIR
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- HEAD SPA -->
+
+<section class="headspa" id="headspa">
+
+  <div class="headspa-content">
+
+    <small style="color:#c9a96e;letter-spacing:4px;">
+      RELAX • RESTART • RECHARGE
+    </small>
+
+    <h2>
+      Objevte kouzlo<br>
+      <span>Head Spa</span>
+    </h2>
+
+    <p>
+      Zpomalte. Zavřete oči. Nechte starosti na chvíli zmizet.
+      Head Spa kombinuje péči o pokožku hlavy,
+      masáž a hlubokou relaxaci.
+    </p>
+
+    <div class="buttons">
+
+      <a href="#kontakt" class="button button-primary">
+        Rezervovat Head Spa
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- GALERIE -->
+
+<section id="galerie">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <small>Naše práce</small>
+
+      <h2>Galerie</h2>
+
+      <p>
+        Ukázky prostředí a naší práce.
+      </p>
+
+    </div>
+
+    <div class="gallery">
+
+      <div class="gallery-item">✂</div>
+      <div class="gallery-item">✦</div>
+      <div class="gallery-item">◉</div>
+      <div class="gallery-item">✂</div>
+      <div class="gallery-item">✦</div>
+      <div class="gallery-item">◉</div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- KONTAKT -->
+
+<section id="kontakt">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <small>Kontakt</small>
+
+      <h2>Objednejte se</h2>
+
+      <p>
+        Přijďte si pro nový look nebo chvíli dokonalého
+        odpočinku.
+      </p>
+
+    </div>
+
+
+    <div class="contact-grid">
+
+      <div class="contact-box">
+
+        <h3>📍 Kde nás najdete</h3>
+
+        <p>
+          Valašské Klobouky
+        </p>
+
+        <p>
+          <strong>Adresa bude doplněna</strong>
+        </p>
+
+      </div>
+
+
+      <div class="contact-box">
+
+        <h3>📞 Objednávky</h3>
+
+        <p>
+          Telefon:
+          <a href="tel:+420777000000">
+            +420 777 000 000
+          </a>
+        </p>
+
+        <p>
+          E-mail:
+          <a href="mailto:info@noirbarber.cz">
+            info@noirbarber.cz
+          </a>
+        </p>
+
+      </div>
+
+
+      <div class="contact-box">
+
+        <h3>🕐 Otevírací doba</h3>
+
+        <p>Pondělí – Pátek: 9:00 – 18:00</p>
+        <p>Sobota: 9:00 – 14:00</p>
+        <p>Neděle: Zavřeno</p>
+
+      </div>
+
+
+      <div class="contact-box">
+
+        <h3>📅 Rezervace</h3>
+
+        <p>
+          Pro rezervaci termínu nám zavolejte
+          nebo napište.
+        </p>
+
+        <br>
+
+        <a
+          href="tel:+420777000000"
+          class="button button-primary">
+          Zavolat a objednat
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  © 2026 <span>NOIR Barber & Head Spa</span>
+  · Valašské Klobouky
+
+</footer>
+
+
+</body>
+</html>
