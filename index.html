@@ -281,6 +281,8 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
       transition: border-color .3s;
     }
 
@@ -297,27 +299,133 @@
 
     .price-list { list-style: none; }
 
-    .price-list li {
+    .price-list:not(:last-child) { margin-bottom: 26px; }
+
+    .price-list > li {
+      padding: 26px 0;
+      border-bottom: 1px solid #e3ddd7;
+    }
+
+    .price-list > li:first-child { padding-top: 10px; }
+    .price-list > li:last-child { border-bottom: none; padding-bottom: 4px; }
+
+    .service-head {
       display: flex;
       align-items: baseline;
       gap: 14px;
-      padding: 16px 0;
-      border-bottom: 1px solid #e3ddd7;
-      font-size: 16px;
     }
 
-    .price-list li:last-child { border-bottom: none; }
+    .service-head .name {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
 
-    .price-list .dots {
+    .service-head .dots {
       flex: 1;
       min-width: 20px;
       border-bottom: 1px dotted #b3a9a0;
-      transform: translateY(-4px);
+      transform: translateY(-5px);
     }
 
-    .price-list .amount {
+    .service-head .amount {
       white-space: nowrap;
+      font-size: 16px;
       font-weight: 500;
+    }
+
+    .service-desc {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .service-label {
+      margin: 16px 0 8px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .service-includes {
+      list-style: none;
+      display: grid;
+      gap: 5px;
+    }
+
+    .service-includes li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .service-includes li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: .78em;
+      width: 10px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* Doplňková služba */
+
+    .price-list > li.addon {
+      margin-top: 8px;
+      padding: 24px 24px 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .addon-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 11px;
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .addon-note {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .service-quote,
+    .price-note {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .service-quote {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .price-note {
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
     }
 
     /* Kontakt */
@@ -443,10 +551,11 @@
 
       .price-card h3 { font-size: 28px; }
 
-      .price-list li { font-size: 15px; gap: 10px; }
+      .service-head { gap: 10px; }
+      .service-head .name { flex: 1; font-size: 21px; }
+      .service-head .dots { display: none; }
 
-      .price-list .dots { display: none; }
-      .price-list .name { flex: 1; }
+      .price-list > li.addon { padding: 20px 18px; }
 
       .contact-box { padding: 32px 22px; }
 
@@ -586,19 +695,71 @@
         <h3>Barber</h3>
         <ul class="price-list">
           <li>
-            <span class="name">Klasické stříhání</span>
-            <span class="dots" aria-hidden="true"></span>
-            <span class="amount">380&nbsp;Kč</span>
+            <div class="service-head">
+              <h4 class="name">Klasické stříhání</h4>
+              <span class="dots" aria-hidden="true"></span>
+              <span class="amount">380&nbsp;Kč</span>
+            </div>
+            <p class="service-desc">Klasické pánské stříhání přizpůsobené vašemu stylu, typu vlasů a&nbsp;tvaru obličeje.</p>
+            <p class="service-label">Služba zahrnuje</p>
+            <ul class="service-includes">
+              <li>konzultaci a&nbsp;doporučení střihu</li>
+              <li>střih vlasů nůžkami a/nebo strojkem</li>
+              <li>kontury a&nbsp;začištění</li>
+              <li>styling vlasů</li>
+            </ul>
           </li>
           <li>
-            <span class="name">Klasické stříhání a&nbsp;úprava vousů</span>
-            <span class="dots" aria-hidden="true"></span>
-            <span class="amount">520&nbsp;Kč</span>
+            <div class="service-head">
+              <h4 class="name">Klasické stříhání + úprava vousů</h4>
+              <span class="dots" aria-hidden="true"></span>
+              <span class="amount">520&nbsp;Kč</span>
+            </div>
+            <p class="service-desc">Kompletní péče o&nbsp;vlasy i&nbsp;vousy v&nbsp;jednom termínu. Střih přizpůsobíme vašemu stylu a&nbsp;vousy upravíme tak, aby ladily s&nbsp;tvarem obličeje.</p>
+            <p class="service-label">Služba zahrnuje</p>
+            <ul class="service-includes">
+              <li>konzultaci</li>
+              <li>klasické pánské stříhání</li>
+              <li>úpravu kontur</li>
+              <li>zastřižení a&nbsp;tvarování vousů</li>
+              <li>finální styling vlasů a&nbsp;vousů</li>
+            </ul>
           </li>
           <li>
-            <span class="name">Úprava vousů</span>
-            <span class="dots" aria-hidden="true"></span>
-            <span class="amount">320&nbsp;Kč</span>
+            <div class="service-head">
+              <h4 class="name">Úprava vousů</h4>
+              <span class="dots" aria-hidden="true"></span>
+              <span class="amount">320&nbsp;Kč</span>
+            </div>
+            <p class="service-desc">Úprava vousů do požadovaného tvaru s&nbsp;důrazem na čisté kontury a&nbsp;upravený vzhled.</p>
+            <p class="service-label">Služba zahrnuje</p>
+            <ul class="service-includes">
+              <li>konzultaci a&nbsp;volbu tvaru</li>
+              <li>zastřižení a&nbsp;tvarování vousů</li>
+              <li>úpravu kontur</li>
+              <li>začištění krku</li>
+              <li>závěrečný styling a&nbsp;péči o&nbsp;vousy</li>
+            </ul>
+          </li>
+          <li class="addon">
+            <span class="addon-badge">Doplňková služba</span>
+            <div class="service-head">
+              <h4 class="name">Hot towel</h4>
+              <span class="dots" aria-hidden="true"></span>
+              <span class="amount">+&nbsp;100&nbsp;Kč</span>
+            </div>
+            <p class="addon-note">Lze přiobjednat k&nbsp;úpravě vousů nebo ke klasickému stříhání s&nbsp;úpravou vousů.</p>
+            <p class="service-desc">Tradiční holičský rituál pro dokonalý pocit čistoty a&nbsp;relaxace. Teplý ručník pomáhá změkčit vousy a&nbsp;připravit pokožku na pohodlné oholení.</p>
+            <p class="service-label">Služba zahrnuje</p>
+            <ul class="service-includes">
+              <li>přípravu pokožky</li>
+              <li>teplý ručník</li>
+              <li>aplikaci holicí kosmetiky</li>
+              <li>precizní holení břitvou</li>
+              <li>studený ručník pro zklidnění pokožky</li>
+              <li>závěrečnou péči a&nbsp;hydrataci</li>
+            </ul>
+            <p class="service-quote"><span aria-hidden="true">🪒</span> Dokonalá kombinace tradičního holičského rituálu, precizního holení a&nbsp;relaxace.</p>
           </li>
         </ul>
       </article>
@@ -607,21 +768,51 @@
         <h3>Headspa</h3>
         <ul class="price-list">
           <li>
-            <span class="name">Headspa Rituál 90&nbsp;minut</span>
-            <span class="dots" aria-hidden="true"></span>
-            <span class="amount">1&nbsp;150&nbsp;Kč</span>
+            <div class="service-head">
+              <h4 class="name">Headspa Rituál 90&nbsp;minut</h4>
+              <span class="dots" aria-hidden="true"></span>
+              <span class="amount">1&nbsp;150&nbsp;Kč</span>
+            </div>
+            <p class="service-label">Co vás čeká</p>
+            <ul class="service-includes">
+              <li>úvodní konzultace</li>
+              <li>relaxační masáž hlavy, šíje a&nbsp;ramen</li>
+              <li>důkladné čištění pokožky hlavy</li>
+              <li>výživná a&nbsp;hydratační péče o&nbsp;vlasy</li>
+              <li>vysušení a&nbsp;finální úprava vlasů</li>
+            </ul>
           </li>
           <li>
-            <span class="name">Headspa Rituál 60&nbsp;minut</span>
-            <span class="dots" aria-hidden="true"></span>
-            <span class="amount">900&nbsp;Kč</span>
+            <div class="service-head">
+              <h4 class="name">Headspa Rituál 60&nbsp;minut</h4>
+              <span class="dots" aria-hidden="true"></span>
+              <span class="amount">900&nbsp;Kč</span>
+            </div>
+            <p class="service-label">Co vás čeká</p>
+            <ul class="service-includes">
+              <li>úvodní konzultace</li>
+              <li>relaxační masáž hlavy, šíje a&nbsp;ramen</li>
+              <li>jemný peeling a&nbsp;čištění pokožky hlavy</li>
+              <li>vysušení a&nbsp;finální úprava vlasů</li>
+            </ul>
           </li>
           <li>
-            <span class="name">Headspa Herbs 90&nbsp;minut</span>
-            <span class="dots" aria-hidden="true"></span>
-            <span class="amount">1&nbsp;300&nbsp;Kč</span>
+            <div class="service-head">
+              <h4 class="name">Headspa Herbs 90&nbsp;minut</h4>
+              <span class="dots" aria-hidden="true"></span>
+              <span class="amount">1&nbsp;300&nbsp;Kč</span>
+            </div>
+            <p class="service-label">Co vás čeká</p>
+            <ul class="service-includes">
+              <li>úvodní konzultace</li>
+              <li>bylinný rituál pro pokožku hlavy</li>
+              <li>relaxační masáž hlavy, šíje a&nbsp;ramen</li>
+              <li>bylinný peeling a&nbsp;hloubkové čištění pokožky hlavy</li>
+              <li>vysušení a&nbsp;finální úprava vlasů</li>
+            </ul>
           </li>
         </ul>
+        <p class="price-note">Celý rituál je zaměřený na hlubokou relaxaci, uvolnění napětí a&nbsp;příjemný pocit svěžesti pokožky hlavy.</p>
       </article>
 
     </div>
